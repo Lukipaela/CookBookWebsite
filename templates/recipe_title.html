@@ -3,7 +3,16 @@
     <!-- TITLE INFO -->
 
     <div class="font-size-large recipe-main-title">{{ recipe_header['RecipeName'] }}</div>
-    <div class="font-size-standard font-standard">Cook time: {{ recipe_header['CookingTime'] }}m  |  Servings: {{ recipe_header['Servings'] }}</div>
+    <div class="font-size-standard font-standard">
+        Cook time:
+        {% if recipe_header['CookingTime'] > 60 %}
+            {{ recipe_header['CookingTime'] // 60 }}h
+        {% endif %}
+        {% if recipe_header['CookingTime'] % 60 > 0 %}
+            {{ recipe_header['CookingTime'] % 60 }}m
+        {% endif %}
+        |  Servings: {{ recipe_header['Servings'] }}
+    </div>
 
     <!-- EDITOR ELEMENTS -->
 
